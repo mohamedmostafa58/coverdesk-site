@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — CoverDesk Out of Office &amp; Auto-Reassign for Jira + JSM</title>
+  <meta name="description" content="Privacy Policy for CoverDesk — Out of Office &amp; Auto-Reassign for Jira + JSM Cloud. 100% Runs on Atlassian with zero external egress." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a33;
+      --border: rgba(129, 140, 248, 0.22);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --teal: #5eead4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 40px 20px;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 2rem; margin-bottom: 8px; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 28px; }
+    h2 { font-size: 1.25rem; margin: 28px 0 10px; color: #e0e7ff; }
+    p, li { color: var(--muted); margin-bottom: 10px; }
+    ul { padding-left: 22px; margin-bottom: 14px; }
+    code { background: rgba(99, 102, 241, 0.2); padding: 2px 6px; border-radius: 4px; color: #e0e7ff; }
+    .top-link { display: inline-block; margin-bottom: 20px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="top-link" href="index.html">← Back to CoverDesk</a>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective Date: December 15, 2026 · App: CoverDesk — Out of Office &amp; Auto-Reassign for Jira + JSM</p>
+
+    <h2>1. Overview &amp; Zero-Egress Commitment</h2>
+    <p>
+      CoverDesk is built exclusively on the <strong>Atlassian Forge</strong> platform and is designed for Atlassian’s
+      <em>Runs on Atlassian</em> architecture. CoverDesk declares <strong>zero external egress permissions</strong>:
+      your Jira data, user details, Out of Office schedules, and audit logs never leave Atlassian’s cloud infrastructure
+      and are never transmitted to any third-party servers.
+    </p>
+
+    <h2>2. Data Stored Inside Atlassian Forge Storage</h2>
+    <p>CoverDesk stores only the minimum operational data required to provide Out of Office coverage, stored exclusively inside Atlassian-managed Forge Key-Value Storage (<code>storage:app</code>) partitioned to your Jira Cloud site:</p>
+    <ul>
+      <li><strong>Out of Office Rules (<code>cd_rule:*</code>):</strong> Atlassian <code>accountId</code>, display name, start/end dates, optional backup coverer <code>accountId</code> and display name, optional Jira project keys, automation preferences (auto-reassign, comment, JSM internal comment), and user-entered OOO message.</li>
+      <li><strong>Reassignment Audit Logs (<code>cd_log:*</code>):</strong> Timestamp, Jira issue key, project key, original assignee and backup coverer <code>accountId</code>/display name, hop count, status, and reason (automatic trigger or manual issue panel reassignment).</li>
+    </ul>
+    <p>CoverDesk does <strong>not</strong> store Jira issue descriptions, attachments, customer emails, passwords, or analytics tracking cookies.</p>
+
+    <h2>3. Jira Permissions &amp; Scopes</h2>
+    <p>CoverDesk requests only four minimal Atlassian Forge scopes:</p>
+    <ul>
+      <li><code>storage:app</code> — Store OOO rules and reassignment logs within Atlassian’s managed Forge storage.</li>
+      <li><code>read:jira-work</code> — Read issue assignee and project key to check OOO rules.</li>
+      <li><code>write:jira-work</code> — Reassign issues to backup coverers and post optional OOO comments (including JSM internal comments).</li>
+      <li><code>read:jira-user</code> — Resolve teammate display names and verify Jira Administrator permissions.</li>
+    </ul>
+    <p>Interactive actions from the CoverDesk Issue Panel and Global Page execute using <code>.asUser()</code> so Jira enforces each user’s own project and assignment permissions.</p>
+
+    <h2>4. Data Sharing &amp; Subprocessors</h2>
+    <p>
+      We do not sell, rent, share, or transfer your data to any third parties. Because CoverDesk runs 100% on Atlassian Forge with zero external egress, there are no external data subprocessors outside of Atlassian Pty Ltd.
+    </p>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <ul>
+      <li>Any user can delete their own Out of Office rule at any time from the CoverDesk Global Page.</li>
+      <li>Jira Administrators can edit or delete any teammate’s Out of Office rule from the Team Absence Calendar.</li>
+      <li>Uninstalling CoverDesk from your Atlassian Cloud site removes app access and triggers Atlassian Forge’s standard app storage deletion lifecycle.</li>
+    </ul>
+
+    <h2>6. Contact &amp; Data Privacy Requests</h2>
+    <p>
+      If you have questions about this Privacy Policy, GDPR/CCPA rights, or security documentation, contact us at:
+      <a href="mailto:mohamedmostafa58113@gmail.com">mohamedmostafa58113@gmail.com</a>.
+    </p>
+  </div>
+</body>
+</html>

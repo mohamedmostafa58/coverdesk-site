@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoverDesk — Out of Office &amp; Auto-Reassign for Jira &amp; JSM Cloud</title>
+  <meta name="description" content="CoverDesk automatically reassigns Jira and Jira Service Management (JSM) issues when assignees are Out of Office — with cycle-safe 5-hop backup chaining, JSM internal comments, team absence calendar, and zero external egress." />
+  <meta name="keywords" content="Jira Out of Office, JSM auto reassign, Atlassian Forge OOO app, Jira vacation coverage, backup assignee chaining, Jira Service Management SLA coverage, Runs on Atlassian" />
+  <meta property="og:title" content="CoverDesk — Out of Office &amp; Auto-Reassign for Jira + JSM" />
+  <meta property="og:description" content="Zero-egress Forge app for Jira &amp; JSM Cloud: schedule absences, chain backup coverers safely, post JSM internal comments, and export CSV audit logs." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CoverDesk — Out of Office &amp; Auto-Reassign for Jira + JSM" />
+  <meta name="twitter:description" content="Keep Jira and JSM queues moving while teammates are away. Free up to 10 users. 100% Runs on Atlassian." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CoverDesk — Out of Office & Auto-Reassign for Jira + JSM",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Atlassian Cloud (Jira & Jira Service Management)",
+    "description": "Native Atlassian Forge app that manages team Out of Office schedules, automatically reassigns incoming Jira and JSM issues with cycle-safe multi-hop backup chaining, posts optional JSM internal comments, and maintains an exportable audit log.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free (Up to 10 Users)",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Standard (11-100 Users)",
+        "price": "1.94",
+        "priceCurrency": "USD",
+        "billingIncrement": "1 month per user"
+      }
+    ],
+    "email": "mohamedmostafa58113@gmail.com"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a33;
+      --surface-2: #1b2447;
+      --border: rgba(129, 140, 248, 0.22);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --indigo: #6366f1;
+      --violet: #7c3aed;
+      --teal: #14b8a6;
+      --teal-light: #5eead4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 80% 10%, rgba(20, 184, 166, 0.16), transparent 40%),
+                  radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.22), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--teal-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 16, 32, 0.8);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4338ca, #7c3aed);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      border: 1px solid rgba(196, 181, 253, 0.4);
+    }
+    .nav-links { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(90deg, #0d9488, #2dd4bf);
+      color: #042f2e;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: #fff;
+      border: 1px solid var(--border);
+    }
+    .hero {
+      padding: 76px 0 60px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      color: var(--teal-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    h1 span { color: var(--teal-light); }
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+    .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .section { padding: 56px 0; }
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 40px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .card p { color: var(--muted); font-size: 0.96rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      background: rgba(99, 102, 241, 0.22);
+      color: #c4b5fd;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-card.featured {
+      border-color: var(--teal);
+      background: linear-gradient(180deg, rgba(20, 184, 166, 0.12), var(--surface) 45%);
+    }
+    .price-amount {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin: 14px 0 6px;
+      color: #fff;
+    }
+    .price-amount small { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+    .price-list { list-style: none; margin: 20px 0 26px; }
+    .price-list li {
+      padding: 6px 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .price-list li::before {
+      content: "✓ ";
+      color: var(--teal-light);
+      font-weight: 800;
+    }
+    .security-banner {
+      background: linear-gradient(135deg, rgba(67, 56, 202, 0.28), rgba(15, 118, 110, 0.28));
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-icon">CD</span>
+        <span>CoverDesk</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#security">Security</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:mohamedmostafa58113@gmail.com" class="btn btn-primary">Contact Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill">Runs on Atlassian · 100% Native Forge · Zero External Egress</div>
+        <h1>Out of Office &amp; <span>Auto-Reassign</span> for Jira &amp; JSM</h1>
+        <p>
+          Keep support queues and engineering sprints moving while teammates are away.
+          CoverDesk detects Out of Office assignees in real time, follows cycle-safe backup chains up to 5 hops,
+          posts optional JSM internal comments, and logs every handoff for audit &amp; CSV reporting.
+        </p>
+        <div class="hero-cta">
+          <a href="#pricing" class="btn btn-primary">Start Free (Up to 10 Users)</a>
+          <a href="#features" class="btn btn-secondary">Explore Features</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">Built for Real Jira &amp; Service Management Teams</h2>
+        <p class="section-sub">
+          Everything you need to prevent dropped tickets and SLA breaches — without external webhooks, cron hacks, or third-party servers.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <span class="badge">AUTOMATIC TRIGGER</span>
+            <h3>Instant Auto-Reassign on Create &amp; Assign</h3>
+            <p>
+              Whenever a Jira or JSM issue is created or reassigned to someone who is Out of Office, CoverDesk immediately routes it to their active backup coverer and filters by optional project keys.
+            </p>
+          </article>
+          <article class="card">
+            <span class="badge">SMART CHAINING</span>
+            <h3>5-Hop Backup Chaining &amp; Cycle Protection</h3>
+            <p>
+              If Alice covers to Bob and Bob is also away covering to Charlie, CoverDesk follows the chain automatically — and immediately aborts if a loop (A → B → A) is detected so tickets never bounce infinitely.
+            </p>
+          </article>
+          <article class="card">
+            <span class="badge">JSM READY</span>
+            <h3>ADF &amp; Internal Agent Comments</h3>
+            <p>
+              Automatically add a clean, formatted explanation comment with away dates and custom OOO notes. Toggle JSM internal comments (<code>sd.public.comment</code>) so customers never see internal staffing handoffs.
+            </p>
+          </article>
+          <article class="card">
+            <span class="badge">ISSUE PANEL</span>
+            <h3>Live OOO Status &amp; 1-Click Reassign</h3>
+            <p>
+              Every issue displays an instant green “Assignee Available” or prominent Out of Office warning panel with backup details and a 1-click <strong>Reassign to Backup Now</strong> button executed via <code>.asUser()</code>.
+            </p>
+          </article>
+          <article class="card">
+            <span class="badge">GLOBAL PAGE</span>
+            <h3>Team Absence Calendar &amp; Admin Controls</h3>
+            <p>
+              See who is currently out, upcoming absences, and active coverage chains in one global dashboard. Jira Administrators can enable, edit, or disable any teammate’s OOO rule in emergencies.
+            </p>
+          </article>
+          <article class="card">
+            <span class="badge">AUDIT &amp; COMPLIANCE</span>
+            <h3>Complete Audit Log &amp; CSV Export</h3>
+            <p>
+              Every automatic reassignment, manual panel handoff, and cycle-blocked event is recorded inside Atlassian Forge storage with one-click RFC-4180 CSV export.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <h2 class="section-title">Simple, Transparent Marketplace Pricing</h2>
+        <p class="section-sub">
+          Billed natively through Atlassian Marketplace. Start free forever for small teams, with predictable per-user pricing as you scale.
+        </p>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <span class="badge">SMALL TEAMS</span>
+              <h3>Free Tier</h3>
+              <div class="price-amount">$0 <small>/ month</small></div>
+              <p style="color: var(--muted);">Free forever for up to 10 Jira users.</p>
+              <ul class="price-list">
+                <li>Up to 10 licensed users</li>
+                <li>Unlimited OOO rules &amp; auto-reassignments</li>
+                <li>Cycle-safe 5-hop backup chaining</li>
+                <li>Issue panel &amp; Team Absence Calendar</li>
+                <li>JSM internal comments &amp; CSV audit export</li>
+              </ul>
+            </div>
+            <a href="mailto:mohamedmostafa58113@gmail.com?subject=CoverDesk%20Cloud%20Inquiry" class="btn btn-secondary" style="text-align:center;">Get Started Free</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <span class="badge">MOST POPULAR</span>
+              <h3>Standard (11–100 Users)</h3>
+              <div class="price-amount">$1.94 <small>/ user / month</small></div>
+              <p style="color: var(--muted);">Full feature parity for growing Jira &amp; JSM teams.</p>
+              <ul class="price-list">
+                <li>11 to 100 licensed users (30-day free trial)</li>
+                <li>All Jira Software &amp; JSM projects supported</li>
+                <li>Jira Admin team rule management</li>
+                <li>100% Runs on Atlassian (zero egress)</li>
+                <li>Priority email support</li>
+              </ul>
+            </div>
+            <a href="mailto:mohamedmostafa58113@gmail.com?subject=CoverDesk%20Standard%20Plan" class="btn btn-primary" style="text-align:center;">Start 30-Day Free Trial</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <span class="badge">SCALE</span>
+              <h3>Enterprise (101+ Users)</h3>
+              <div class="price-amount">Tiered <small>Atlassian volume discounts</small></div>
+              <p style="color: var(--muted);">Automatic Atlassian Marketplace volume discounts above 100 seats.</p>
+              <ul class="price-list">
+                <li>Automatic seat-tier price reductions</li>
+                <li>Data residency aligned with your Jira site</li>
+                <li>Zero external servers or subprocessors</li>
+                <li>Dedicated onboarding &amp; SLA support</li>
+              </ul>
+            </div>
+            <a href="mailto:mohamedmostafa58113@gmail.com?subject=CoverDesk%20Enterprise%20Inquiry" class="btn btn-secondary" style="text-align:center;">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="section">
+      <div class="container">
+        <div class="security-banner">
+          <span class="badge">ARCHITECTURE &amp; TRUST</span>
+          <h2 style="font-size: 1.8rem; margin-bottom: 12px;">100% Runs on Atlassian — Zero External Egress</h2>
+          <p style="max-width: 720px; margin: 0 auto 22px; color: var(--muted);">
+            CoverDesk runs exclusively on Atlassian Forge serverless compute (Node.js 24) and stores OOO rules and reassignment logs strictly inside Atlassian-hosted Forge Key-Value Storage (<code>storage:app</code>).
+            No issue content, user account data, or logs ever leave Atlassian’s cloud boundary.
+          </p>
+          <div class="hero-cta">
+            <a href="privacy.html" class="btn btn-secondary">Read Privacy Policy</a>
+            <a href="terms.html" class="btn btn-secondary">Read Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 CoverDesk for Jira &amp; JSM Cloud. Built on Atlassian Forge.</div>
+      <div style="display:flex; gap:18px; flex-wrap:wrap;">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:mohamedmostafa58113@gmail.com">Support: mohamedmostafa58113@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
